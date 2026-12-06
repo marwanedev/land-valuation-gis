@@ -1,4 +1,0 @@
-model,R2,RMSE,MAE,MAPE_%,R2_fold_std,best_params
-XGBoost,0.7731131595793246,773.2930396545571,495.0722369016297,22.987037144808323,0.07182196301384872,"{""n_estimators"": 700, ""max_depth"": 3, ""learning_rate"": 0.03, ""subsample"": 0.8, ""colsample_bytree"": 0.8, ""min_child_weight"": 1}"
-LightGBM,0.7721613314858012,774.9133885883431,497.1362750869448,23.06637908014515,0.06062612276933825,"{""n_estimators"": 300, ""num_leaves"": 15, ""learning_rate"": 0.03, ""min_child_samples"": 10, ""subsample"": 0.8, ""subsample_freq"": 1, ""colsample_bytree"": 0.8}"
-RandomForest,0.6856819116548439,910.1733910707138,583.8435905469817,26.520481557717595,0.07705011014404631,"{""n_estimators"": 600, ""max_depth"": null, ""min_samples_leaf"": 1, ""max_features"": 0.5}"
