@@ -10,7 +10,7 @@ project:
     - {name: "Marwane El Idrissi Amraoui", number: "2210213546"}
     - {name: "Aung Lin Oo Aung Lin Oo", number: "2210213563"}
   github_url: "https://github.com/marwanedev/land-valuation-gis"
-  hosted_url: "https://<your-app>.streamlit.app"
+  hosted_url: "https://land-valuation-gis-9dryyufhirjbyafqwym4sz.streamlit.app/"
   zenodo_doi: "10.5281/zenodo.24898487"   # concept DOI (all versions); v1.0.0 = 10.5281/zenodo.24898488
 
 study_area:

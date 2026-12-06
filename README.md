@@ -2,7 +2,7 @@
 # A GIS and ML-Based Land Parcel Valuation System for Decision Support
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24898487.svg)](https://doi.org/10.5281/zenodo.24898487)
-**Hosted system:** https://<your-app>.streamlit.app
+**Hosted system:** https://land-valuation-gis-9dryyufhirjbyafqwym4sz.streamlit.app/
 **GitHub:** https://github.com/marwanedev/land-valuation-gis
 
 **Course:** CME434 Geographic Information Systems, Karabük University  
