@@ -1,0 +1,25 @@
+{
+  "active": "v1",
+  "versions": [
+    {
+      "version": "v1",
+      "created": "2026-12-06 18:42",
+      "model": "XGBoost",
+      "params": {
+        "n_estimators": 700,
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 3
+      },
+      "n_train": 273,
+      "R2": 0.6772616796158203,
+      "RMSE": 6917.647121557768,
+      "MAE": 4152.334965188893,
+      "note": "pipeline",
+      "grid_median_tl_m2": 2596.109130859375,
+      "grid_cells": 145605
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+model,R2,RMSE,MAE,MAPE_%,R2_fold_std,best_params
+XGBoost,0.6772616796158203,6917.647121557768,4152.334965188893,53.532109492610644,0.08914136164663727,"{""n_estimators"": 700, ""max_depth"": 5, ""learning_rate"": 0.03, ""subsample"": 0.8, ""colsample_bytree"": 0.8, ""min_child_weight"": 3}"
+RandomForest,0.6671474538352,7025.206245986644,4056.5465741598887,51.32944152464083,0.07968208973971362,"{""n_estimators"": 600, ""max_depth"": 14, ""min_samples_leaf"": 1, ""max_features"": ""sqrt""}"
+LightGBM,0.6406760620087113,7299.215946374317,4134.021871155998,52.578024688147785,0.09981861746479598,"{""n_estimators"": 300, ""num_leaves"": 31, ""learning_rate"": 0.03, ""min_child_samples"": 10, ""subsample"": 0.8, ""subsample_freq"": 1, ""colsample_bytree"": 0.8}"
