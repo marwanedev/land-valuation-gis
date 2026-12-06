@@ -3,22 +3,22 @@
   "versions": [
     {
       "version": "v1",
-      "created": "2026-12-06 19:17",
+      "created": "2026-12-06 21:12",
       "model": "XGBoost",
       "params": {
         "n_estimators": 700,
-        "max_depth": 5,
-        "learning_rate": 0.03,
+        "max_depth": 3,
+        "learning_rate": 0.08,
         "subsample": 0.8,
         "colsample_bytree": 0.8,
-        "min_child_weight": 3
+        "min_child_weight": 1
       },
-      "n_train": 273,
-      "R2": 0.6772616796158203,
-      "RMSE": 6917.647121557768,
-      "MAE": 4152.334965188893,
+      "n_train": 289,
+      "R2": 0.7002307342504075,
+      "RMSE": 6617.47628318973,
+      "MAE": 3920.1511467688656,
       "note": "notebook",
-      "grid_median_tl_m2": 2572.95751953125,
+      "grid_median_tl_m2": 2973.382568359375,
       "grid_cells": 131805
     }
   ]

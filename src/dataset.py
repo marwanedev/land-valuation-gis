@@ -18,18 +18,36 @@ PUBLIC_COLS = ["point_id", "source", "ilan_tarihi", "latitude", "longitude", "x"
                "tapu_durumu", "tapu_cat"]
 
 
+def same_plot_once(df: pd.DataFrame) -> pd.DataFrame:
+    """Some advertisements offer several neighbouring plots under one İlan No. Rows of the same ad whose
+    points are further apart than half a plot width (sqrt(m²)/2, at least 10 m; long narrow plots allowed)
+    are separate plots; rows closer than that are the same plot recorded twice and are counted once."""
+    if "ilan_no" not in df or df.empty:
+        return df
+    x, y = to_xy(df.longitude.values, df.latitude.values)
+    pts = pd.DataFrame({"x": x, "y": y}, index=df.index)
+    keep = []
+    for _, g in df.groupby("ilan_no", sort=False):
+        kept = []
+        for i, r in g.iterrows():
+            sep = max(np.sqrt(r.area_m2) / 2, 10.0)
+            if all(np.hypot(pts.at[i, "x"] - pts.at[j, "x"], pts.at[i, "y"] - pts.at[j, "y"]) > sep for j in kept):
+                kept.append(i)
+        keep += kept
+    return df.loc[sorted(keep)]
+
+
 def clean_outliers(df: pd.DataFrame, log=print) -> pd.DataFrame:
     c = CFG["cleaning"]
     n0 = len(df)
-    if "ilan_no" in df:
-        df = df.drop_duplicates("ilan_no")
+    df = same_plot_once(df)
     df = df.drop_duplicates(["latitude", "longitude", "fiyat_tl", "area_m2"])
     df = df[(df.area_m2 >= c["min_area_m2"]) & (df.area_m2 <= c["max_area_m2"])]
     lu = np.log(df.unit_tl_m2)
     q1, q3 = lu.quantile([.25, .75])
     k = c["iqr_k"] * (q3 - q1)
     df = df[(lu >= q1 - k) & (lu <= q3 + k)]
-    log(f"Cleaning: {n0} → {len(df)} listings (duplicates, area limits, log-IQR outliers k={c['iqr_k']})")
+    log(f"Cleaning: {n0} → {len(df)} listings (same plot recorded twice, area limits, log-IQR outliers k={c['iqr_k']})")
     return df
 
 
