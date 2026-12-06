@@ -9,7 +9,7 @@ from src.mapping import grid_table
 
 b = require_model()
 v = b["version"]
-st.subheader("Download the valuation results")
+st.header("Downloads")
 st.caption(f"Active model {v} ({b['model_name']}, {b['created']}). All files are produced by this backend.")
 
 df = listings()

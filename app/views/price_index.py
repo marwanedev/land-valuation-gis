@@ -9,7 +9,7 @@ from common import CFG, P, show_table, add_raster, base_map, grid_median, pred_r
 
 b = require_model()
 v = b["version"]
-st.subheader("Land price index map (study-area median = 100)")
+st.header("Land price index")
 r = pred_raster("price_index")
 if r is None:
     st.warning("Run the mapping step first.")

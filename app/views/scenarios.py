@@ -12,8 +12,9 @@ from src.model import predict_unit
 from src.rasters import sample_stack
 
 b = require_model()
-st.subheader("Scenario analysis — what happens to land values if…")
-step = st.sidebar.number_input("Scenario grid step (1 = full 30 m)", 1, 6, CFG["app"]["scenario_step"])
+st.header("Scenarios")
+with st.expander("Settings"):
+    step = st.number_input("Grid step (1 = full 30 m resolution, higher = faster)", 1, 6, CFG["app"]["scenario_step"])
 S = stack()
 
 

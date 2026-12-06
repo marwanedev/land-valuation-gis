@@ -111,8 +111,10 @@ def study_area_wgs():
 
 # ----------------------------------------------------------------------------- map helpers
 def base_map(height_key="basemap"):
-    use = st.sidebar.toggle("Online basemap (optional)", value=CFG["app"]["basemap_default"], key=height_key,
-                            help="The system works fully offline without it; the basemap is only a background.")
+    pref = st.session_state.setdefault("basemap_pref", CFG["app"]["basemap_default"])
+    use = st.checkbox("Background map", value=pref, key=height_key,
+                      help="Optional. The system works fully offline without it.")
+    st.session_state.basemap_pref = use
     a = study_area_wgs()
     c = a.centroid
     m = folium.Map(location=[c.y, c.x], zoom_start=13, tiles=None, control_scale=True)

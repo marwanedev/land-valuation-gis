@@ -8,16 +8,17 @@ from common import (CFG, CLASS_COLORS, show_table, IMAR_CATS, add_listings, add_
                     nearest_listing, parcel_inputs, pred_raster, predict_at, require_model, inside)
 
 b = require_model()
-st.subheader("Valuation map — click any location or a listing point")
+st.header("Valuation map")
+st.write("Click any location on the map, or a listing point, to see its predicted value.")
 
 df = listings()
-sb = st.sidebar
-layer = sb.radio("Raster layer", ["Predicted TL/m²", "Price index", "None"], index=0)
-imar_f = sb.multiselect("Filter: imar (zoning)", IMAR_CATS, default=[c for c in IMAR_CATS if c in set(df.imar_cat)])
-cls_f = sb.multiselect("Filter: value class", ["Underpriced", "Fair", "Overpriced"],
+f1, f2, f3 = st.columns([1, 2, 2])
+layer = f1.selectbox("Layer", ["Predicted TL/m²", "Price index", "None"], index=0)
+imar_f = f2.multiselect("Zoning (imar)", IMAR_CATS, default=[c for c in IMAR_CATS if c in set(df.imar_cat)])
+cls_f = f3.multiselect("Value class", ["Underpriced", "Fair", "Overpriced"],
                        default=["Underpriced", "Fair", "Overpriced"])
 sel = df[df.imar_cat.isin(imar_f) & df.value_class.isin(cls_f)]
-sb.caption(f"{len(sel)} of {len(df)} listings shown")
+st.caption(f"{len(sel)} of {len(df)} listings shown")
 
 m = base_map()
 if layer != "None":
@@ -35,13 +36,13 @@ c1, c2 = st.columns([3, 2])
 with c1:
     out = st_folium(m, height=560, use_container_width=True, key="mainmap",
                     returned_objects=["last_clicked", "last_object_clicked"])
-    st.markdown(" ".join(f"<span style='color:{c}'>●</span> {k}" for k, c in CLASS_COLORS.items())
-                + f" — listing class from out-of-fold prediction (±{CFG['model']['fair_band']:.0%} = fair)", unsafe_allow_html=True)
+    st.caption(f"Point colours: green = underpriced, yellow = fair, red = overpriced "
+               f"(out-of-fold prediction, fair = within {CFG['model']['fair_band']:.0%}).")
 
 with c2:
     click = (out or {}).get("last_object_clicked") or (out or {}).get("last_clicked")
     if not click:
-        st.info("Click on the map to value any location, or click a listing point to see its details.")
+        st.write("Click on the map to value any location, or click a listing point to see its details.")
     else:
         lat, lon = click["lat"], click["lng"]
         hit = nearest_listing(df, lat, lon)
@@ -58,7 +59,7 @@ with c2:
             st.table(pd.DataFrame({"value": [hit[c] for c in show]}, index=show).astype(str))
         st.markdown(f"#### Predicted value at {lat:.5f}, {lon:.5f}")
         if not inside(lat, lon):
-            st.warning("This point is outside the study area — the model is not valid there.")
+            st.warning("This point is outside the study area. The model is not valid there.")
         else:
             with st.expander("Parcel attributes used for the prediction", expanded=hit is None):
                 parcel = parcel_inputs("mv_", b["reference"])

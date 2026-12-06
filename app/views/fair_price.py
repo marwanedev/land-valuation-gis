@@ -10,7 +10,7 @@ from src.meta import IMAR_CATS, TAPU_CATS
 from src.model import predict_unit
 
 b = require_model()
-st.subheader("Fair-price check for buyers")
+st.header("Fair-price check")
 st.write("Is the asking price fair? Compare it with the model's predicted value.")
 band = st.slider("Fair band (±%)", 5, 30, int(CFG["model"]["fair_band"] * 100)) / 100
 
@@ -29,11 +29,11 @@ if mode == "Select an existing listing":
     if in_train and np.isfinite(r.get("pred_oof_tl_m2", np.nan)):
         unit = float(r.pred_oof_tl_m2)
         st.caption("This listing was used for training, so its out-of-fold prediction (model trained without "
-                   "its spatial block) is used — an honest estimate.")
+                   "its spatial block) is used.")
     else:
         unit = float(predict_unit(b, df[df.point_id == pid])[0])
 else:
-    st.markdown("**1. Location** — click on the map or type the coordinates")
+    st.markdown("**1. Location:** click on the map or type the coordinates")
     m = base_map("fp_basemap")
     if "fp_pt" in st.session_state:
         folium.Marker(st.session_state.fp_pt, icon=folium.Icon(color="red")).add_to(m)
@@ -65,14 +65,13 @@ c = st.columns(4)
 c[0].metric("Asking", f"{asking:,.0f} TL", f"{asking_unit:,.0f} TL/m²", delta_color="off")
 c[1].metric("Predicted value", f"{pred_total:,.0f} TL", f"{unit:,.0f} TL/m²", delta_color="off")
 c[2].metric("Difference", f"{(ratio - 1) * 100:+.1f} %")
-c[3].markdown(f"<div style='background:{CLASS_COLORS[cls]};color:white;padding:18px;border-radius:8px;"
-              f"text-align:center;font-size:1.4rem;font-weight:700'>{cls.upper()}</div>", unsafe_allow_html=True)
+c[3].metric("Result", cls)
 lo, hi = unit * (1 - band) * area, unit * (1 + band) * area
 st.write(f"Fair range (±{band:.0%}): **{lo:,.0f} – {hi:,.0f} TL** "
          f"({unit * (1 - band):,.0f} – {unit * (1 + band):,.0f} TL/m²).")
 rm = b["metrics"]
 st.caption(f"Model {b['version']} {b['model_name']} · spatial-CV R² {rm['R2']:.2f}, RMSE {rm['RMSE']:,.0f} TL/m², "
-           f"MAPE {rm['MAPE_%']:.0f}% — the typical error is shown by MAPE; treat small differences with care.")
+           f"MAPE {rm['MAPE_%']:.0f}%. Small differences are within the model error.")
 res = pd.DataFrame([{"latitude": lat, "longitude": lon, **parcel, "asking_tl": asking,
                      "asking_tl_m2": asking_unit, "pred_tl_m2": unit, "pred_total_tl": pred_total,
                      "diff_pct": (ratio - 1) * 100, "class": cls, "band": band, "model_version": b["version"]}])

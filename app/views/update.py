@@ -8,7 +8,7 @@ from src.meta import OSM_LABELS
 from src.model import load_registry, save_registry
 from src.update import ingest_layer, ingest_listings, retrain_and_map
 
-st.subheader("Upload new data and update the model")
+st.header("Upload and update")
 
 t1, t2, t3, t4 = st.tabs(["1 · Upload listings (labels)", "2 · Upload feature data", "3 · Retrain & compare",
                           "Model versions"])
@@ -27,7 +27,7 @@ with t1:
         for w in warns:
             st.warning(w)
         if len(errors):
-            st.error(f"{len(errors)} problem(s) found — these rows were NOT added:")
+            st.error(f"{len(errors)} problem(s) found. These rows were not added:")
             st.dataframe(errors, hide_index=True, width="stretch")
         if len(added):
             st.success(f"{len(added)} listings added (features computed locally). Go to tab 3 to retrain.")
@@ -94,7 +94,7 @@ with t3:
                     continue
                 with col:
                     e = next(e for e in reg["versions"] if e["version"] == ver)
-                    st.markdown(f"**Price index — {ver}** ({e['created']})")
+                    st.markdown(f"**Price index {ver}** ({e['created']})")
                     m = base_map(f"upd_bm_{ver}")
                     add_raster(m, rr[0], rr[1], rr[2], f"Index {ver}", "RdYlBu_r", 50, 200,
                                f"Price index {ver}", key=ver)

@@ -8,7 +8,7 @@ from src.meta import META, SPATIAL_FEATURES
 
 b = require_model()
 v = b["version"]
-st.subheader("Model, methodology and data sources")
+st.header("Model and method")
 
 c = CFG["collection"]
 st.markdown(f"""
@@ -29,7 +29,7 @@ Google Maps or other external API is called while the app runs. The OpenStreetMa
 [GitHub]({PROJ['github_url']}) · DOI [{PROJ['zenodo_doi']}](https://doi.org/{PROJ['zenodo_doi']})
 """)
 
-st.markdown(f"### Model comparison (spatial block CV) — {v}")
+st.subheader(f"Model comparison, spatial block CV ({v})")
 st.dataframe(pd.DataFrame(b["comparison"]).round(3), hide_index=True, width="stretch")
 r = b["metrics_random_cv"]
 st.caption(f"Best model: {b['model_name']} {b['params']}. Random 5-fold CV of the same model (optimistic, ignores "
@@ -58,7 +58,7 @@ s2 = ROOT / "docs" / "figures" / "sentinel2_rgb.png"
 if s2.exists():
     st.markdown("### Sentinel-2 RGB image of the study area")
     st.image(str(s2), width=650, caption=f"Sentinel-2 L2A true colour (B4/B3/B2), image date "
-             f"{CFG['features']['gee'].get('s2_rgb_figure_date', 'see report')} — Copernicus / Google Earth Engine")
+             f"{CFG['features']['gee'].get('s2_rgb_figure_date', 'see report')} (Copernicus, Google Earth Engine)")
 
 st.markdown("### Features: source, date and resolution")
 st.dataframe(pd.DataFrame([{"feature": k, "unit": META[k][0], "source": META[k][1], "date": META[k][2],
