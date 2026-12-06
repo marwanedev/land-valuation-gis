@@ -24,8 +24,8 @@ study_area:
 
 collection:                       # state the real dates you collected the listings
   start: "2026-12-01"
-  end: "2026-12-04"
-  source: "sahibinden.com / emlakjet.com / hepsiemlak.com (manual, publicly visible listings)"
+  end: "2026-12-06"
+  source: "sahibinden.com (manual, publicly visible listings)"
 
 paths:
   data_root: "data"               # override with env var LVS_DATA_ROOT (e.g. demo_data)

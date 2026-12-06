@@ -15,7 +15,7 @@
 | Aung Lin Oo Aung Lin Oo | 2210213563 |
 
 **Study area:** Serdivan (İlçe), Sakarya, Türkiye · **Listings:** ≥300 "Satılık Arsa" ads collected manually
-between 2026-12-01 and 2026-12-04.
+between 2026-12-01 and 2026-12-06.
 <!-- META:END -->
 
 > ⚠️ The results are guidance only and are **not** an official appraisal by a licensed valuation expert.
@@ -65,8 +65,9 @@ src/mapping.py              30 m value map, price index, mahalle summary, listin
 src/update.py               upload + retrain workflow used by the app
 src/pipeline.py             command-line pipeline
 src/demo.py                 SYNTHETIC demo data generator for testing only
-app/streamlit_app.py        web application (8 pages in app/views/)
-notebooks/                  01–05 step-by-step notebooks
+app/streamlit_app.py        web application: top menu with 8 pages (app/views/), page frame in app/layout.py
+notebooks/                  01–05 step-by-step notebooks, executed on the Serdivan data
+requirements.txt            runtime (pipeline + app); requirements-dev.txt adds osmnx, Jupyter, pytest
 templates/                  collection + upload templates
 docs/                       data collection guide, report template, deployment guide
 data/                       layers, processed dataset, models and outputs (the private/ folder is git-ignored)
@@ -75,7 +76,7 @@ data/                       layers, processed dataset, models and outputs (the p
 ## Reproduce
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
 # 1. Listings: collect them manually (docs/data_collection_guide.md) into data/private/listings_raw.csv
 # 2. GEE: run gee/01 and gee/02 in the Code Editor; save the export as data/layers/gee_features.tif

@@ -13,3 +13,6 @@ cache/
 # exports that still contain İlan No / URL (keep private)
 data/processed/serdivan_parcels.*
 .pytest_cache/
+
+# report drafts and private appendix (submitted separately, not published)
+report/

@@ -1,0 +1,7 @@
+# Build-time and development tools (not needed by the hosted app)
+-r requirements.txt
+osmnx>=2.0          # one-time OpenStreetMap download (src/download_osm.py)
+jupyter             # notebooks/
+nbconvert
+ipykernel
+pytest              # tests/

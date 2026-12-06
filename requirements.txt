@@ -1,4 +1,4 @@
-# Python >= 3.10
+# Runtime: pipeline + web application (also used by Streamlit Community Cloud)
 numpy>=1.26
 pandas>=2.1
 scipy>=1.11
@@ -16,12 +16,8 @@ libpysal>=4.10
 esda>=2.5
 matplotlib>=3.8
 tabulate>=0.9
-streamlit>=1.40
+openpyxl>=3.1
+streamlit>=1.46
 streamlit-folium>=0.22
 folium>=0.17
 branca>=0.7
-# build-time only (OSM download); not used by the running app
-osmnx>=2.0
-# notebooks / tests
-jupyter
-pytest
