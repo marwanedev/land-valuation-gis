@@ -22,8 +22,8 @@ The assignment rules:
 | `ilan_no` | İlan No | 1234567890 |
 | `ilan_tarihi` | İlan Tarihi | 2026-10-15 or 15 Ekim 2026 |
 | `url` | browser address bar | https://… |
-| `latitude`, `longitude` | parcel location (see 3) | 41.204800, 32.626400 |
-| `mahalle` | location breadcrumb | Örnek Mah. |
+| `latitude`, `longitude` | parcel location (see 3) | 40.765432, 30.358765 |
+| `mahalle` | location breadcrumb | Kemalpaşa Mah. |
 | `imar_durumu` | İmar Durumu | Konut / Ticari / Tarla / … |
 | `area_m2` | m² | 500 |
 | `fiyat_tl` | Fiyat | 2.500.000 |
@@ -41,7 +41,7 @@ Turkish number and date formats are fine (`1.250.000`, `1,5`, `15 Ekim 2026`). T
   If the site does not show coordinates, find the same spot by hand in a map viewer (for example right-click →
   "What's here?" / copy coordinates). This is manual lookup, not an API call.
 * If the ad gives Ada/Parsel, you can check the parcel on the TKGM Parsel Sorgu website and click its centre.
-* Use decimal degrees with 6 decimals in WGS84 (`41.204800`, `32.626400`). Latitude ≈ 36–42, longitude ≈ 26–45 in Türkiye.
+* Use decimal degrees with 6 decimals in WGS84 (`40.765432`, `30.358765`). Latitude ≈ 36–42, longitude ≈ 26–45 in Türkiye.
 * Skip listings whose location is only the mahalle centre (pin in the middle of the neighbourhood) unless you can
   identify the parcel. Write `notes = approximate` when you are unsure.
 

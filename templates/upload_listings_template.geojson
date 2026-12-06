@@ -1,4 +1,4 @@
 {"type": "FeatureCollection", "features": [
- {"type": "Feature", "geometry": {"type": "Point", "coordinates": [32.6264, 41.2048]},
+ {"type": "Feature", "geometry": {"type": "Point", "coordinates": [30.358765, 40.765432]},
   "properties": {"ilan_tarihi": "2026-11-20", "imar_durumu": "Konut", "area_m2": 500, "fiyat_tl": 2500000,
                  "emsal": 1.2, "gabari": 9.5, "tapu_durumu": "Müstakil Parsel"}}]}

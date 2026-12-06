@@ -126,7 +126,7 @@ def make_value_maps(paths: Paths, stack: Stack, bundle: dict, log=print):
 def listing_classes(df: pd.DataFrame, bundle: dict) -> pd.DataFrame:
     """Out-of-fold prediction for training listings (honest), model prediction for others."""
     out = df[["point_id"]].copy()
-    oof = bundle["oof"].set_index("point_id")["pred_oof_tl_m2"]
+    oof = bundle["oof"].drop_duplicates("point_id").set_index("point_id")["pred_oof_tl_m2"]
     p = out.point_id.map(oof)
     need = p.isna()
     if need.any():

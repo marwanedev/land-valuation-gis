@@ -131,7 +131,7 @@ def map_imar(s) -> str:
         return "Konut"
     if any(k in t for k in ("sanayi", "depo", "antrepo", "atolye", "imalat")):
         return "Sanayi"
-    if "tarla" in t:
+    if "tarla" in t or "arazi" in t:
         return "Tarla"
     if any(k in t for k in ("bag", "bahce", "zeytin", "tarim", "sera", "mera")):
         return "Tarim"

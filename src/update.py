@@ -28,7 +28,7 @@ def ingest_listings(paths: Paths, file, filename: str):
     clean, errors, warns = validate_listings(raw, load_study_area(paths), mode="upload")
     if clean.empty:
         return clean, errors, warns
-    stamp = datetime.now().strftime("%Y%m%d%H%M%S")
+    stamp = datetime.now().strftime("%Y%m%d%H%M%S%f")   # microseconds: unique per upload
     clean["point_id"] = [f"UP{stamp}-{i:03d}" for i in range(1, len(clean) + 1)]
     clean["source"] = "upload"
     stack = read_stack(paths)
@@ -37,6 +37,7 @@ def ingest_listings(paths: Paths, file, filename: str):
     if outside.any():
         warns.append(f"{outside.sum()} rows outside the feature grid were skipped")
         full = full[~outside]
+    full["ilan_tarihi"] = pd.to_datetime(full.ilan_tarihi, format="mixed").dt.strftime("%Y-%m-%d")
     keep = [c for c in PUBLIC_COLS if c not in ("x", "y")]
     prev = pd.read_csv(paths.uploaded_listings) if paths.uploaded_listings.exists() else pd.DataFrame()
     pd.concat([prev, full[keep]], ignore_index=True).to_csv(paths.uploaded_listings, index=False)

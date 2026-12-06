@@ -97,6 +97,7 @@ def build_dataset(paths: Paths, log=print) -> pd.DataFrame:
         log(f"WARNING: {miss.sum()} listings fall outside the feature grid and are dropped")
         df = df[~miss]
     pub = df[PUBLIC_COLS + SPATIAL_FEATURES].copy()
+    pub["ilan_tarihi"] = pd.to_datetime(pub.ilan_tarihi, format="mixed").dt.strftime("%Y-%m-%d")
     pub.to_csv(paths.regression_csv, index=False)
     log(f"regression_dataset.csv: {len(pub)} rows × {pub.shape[1]} columns")
     write_value_points(paths, pub)
@@ -112,7 +113,7 @@ def write_value_points(paths: Paths, pub: pd.DataFrame, extra: pd.DataFrame | No
     df = pub.copy()
     if extra is not None:
         df = df.merge(extra, on="point_id", how="left")
-    df["ilan_tarihi"] = pd.to_datetime(df.ilan_tarihi).dt.strftime("%Y-%m-%d")
+    df["ilan_tarihi"] = pd.to_datetime(df.ilan_tarihi, format="mixed").dt.strftime("%Y-%m-%d")
     df.to_csv(paths.value_points_csv, index=False)
     g = to_gdf(df)
     g.to_file(paths.value_points_gpkg, layer="value_points", driver="GPKG")
