@@ -3,7 +3,7 @@
   "versions": [
     {
       "version": "v1",
-      "created": "2026-12-06 18:42",
+      "created": "2026-12-06 19:17",
       "model": "XGBoost",
       "params": {
         "n_estimators": 700,
@@ -17,9 +17,9 @@
       "R2": 0.6772616796158203,
       "RMSE": 6917.647121557768,
       "MAE": 4152.334965188893,
-      "note": "pipeline",
-      "grid_median_tl_m2": 2596.109130859375,
-      "grid_cells": 145605
+      "note": "notebook",
+      "grid_median_tl_m2": 2572.95751953125,
+      "grid_cells": 131805
     }
   ]
 }

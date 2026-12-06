@@ -152,7 +152,10 @@ def build_feature_stack(paths: Paths, write: bool = True) -> Stack:
     bands["dist_centre"] = np.hypot(xs - cx, ys - cy).astype("float32")
     for name in OSM_LAYERS:
         bands[f"dist_{name}"] = distance_band(load_layer(paths, name).values, shape, tr)
-    bands["study_mask"] = study_mask(paths, shape, tr)
+    mask = study_mask(paths, shape, tr)
+    water = gee[GEE_BANDS.index("mndwi")] > 0.1          # open water (e.g. Sapanca lake): no land value
+    mask[water] = 0
+    bands["study_mask"] = mask
     arr = np.stack([bands[n] for n in STACK_BANDS]).astype("float32")
     st = Stack(arr, tr, CRS, list(STACK_BANDS))
     if write:

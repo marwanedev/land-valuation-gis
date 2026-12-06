@@ -1,6 +1,6 @@
 # Data dictionary — A GIS and ML-Based Land Parcel Valuation System for Decision Support
 
-Study area: **Serdivan, Sakarya** · listings collected manually 2026-12-01 … 2026-12-04 from sahibinden.com / emlakjet.com / hepsiemlak.com (manual, publicly visible listings) · projected CRS EPSG:32636 · OSM download 2026-12-01.
+Study area: **Serdivan, Sakarya** · listings collected manually 2026-12-01 … 2026-12-06 from sahibinden.com (manual, publicly visible listings) · projected CRS EPSG:32636 · OSM download 2026-12-01.
 
 Files: `regression_dataset.csv` (one row per listing), `value_points.gpkg / .shp / .geojson / .csv`.
 The public files contain only the variables the model needs; İlan No, URL and seller type (kimden) are kept in the private report appendix (`private/id_map_private_appendix.csv`) and are linked through `point_id`.

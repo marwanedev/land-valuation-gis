@@ -1,4 +1,4 @@
-# Model comparison v1 (2026-12-06 18:42)
+# Model comparison v1 (2026-12-06 19:17)
 
 Spatial block CV (1000 m blocks, 5 folds), metrics in TL/m².
 
