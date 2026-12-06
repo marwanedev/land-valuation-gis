@@ -11,7 +11,7 @@ project:
     - {name: "Aung Lin Oo Aung Lin Oo", number: "2210213563"}
   github_url: "https://github.com/marwanedev/land-valuation-gis"
   hosted_url: "https://<your-app>.streamlit.app"
-  zenodo_doi: "10.5281/zenodo.XXXXXXX"
+  zenodo_doi: "10.5281/zenodo.24898487"   # concept DOI (all versions); v1.0.0 = 10.5281/zenodo.24898488
 
 study_area:
   name: "Serdivan"               # İlçe
