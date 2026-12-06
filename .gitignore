@@ -1,8 +1,6 @@
 # ---- PRIVATE: never publish raw listings, İlan No, URLs, seller type ----
 data/private/
 **/private/
-# synthetic demo data
-demo_data/
 # python
 __pycache__/
 *.pyc
@@ -16,3 +14,6 @@ data/processed/serdivan_parcels.*
 
 # report drafts and private appendix (submitted separately, not published)
 report/
+
+# private appendix of the report (listing URLs and İlan No) - never commit
+*Appendix_A*

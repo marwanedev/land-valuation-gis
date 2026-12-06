@@ -64,7 +64,6 @@ src/model.py                RF / XGBoost / LightGBM, tuning, spatial block CV, S
 src/mapping.py              30 m value map, price index, mahalle summary, listing value classes
 src/update.py               upload + retrain workflow used by the app
 src/pipeline.py             command-line pipeline
-src/demo.py                 SYNTHETIC demo data generator for testing only
 app/streamlit_app.py        web application: top menu with 8 pages (app/views/), page frame in app/layout.py
 notebooks/                  01–05 step-by-step notebooks, executed on the Serdivan data
 requirements.txt            runtime (pipeline + app); requirements-dev.txt adds osmnx, Jupyter, pytest
@@ -89,14 +88,6 @@ python -m src.pipeline all
 streamlit run app/streamlit_app.py
 ```
 
-You can test everything without real data on synthetic demo data:
-
-```bash
-python -m src.demo
-# PowerShell: $env:LVS_DATA_ROOT="demo_data"   bash: export LVS_DATA_ROOT=demo_data
-python -m src.pipeline all
-streamlit run app/streamlit_app.py
-```
 
 ## Data and privacy
 

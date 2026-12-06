@@ -1,7 +1,7 @@
 """Page frame: header, footer and a small stylesheet (black, white and grey only)."""
 import streamlit as st
 
-from common import CFG, P, PROJ
+from common import CFG, PROJ
 
 CSS = """
 <style>
@@ -30,8 +30,6 @@ def header():
 </div>
 <div class="site-note"><b>Note:</b> All values are model estimates for guidance only. They are not an official
 appraisal by a licensed valuation expert (SPK lisanslı değerleme uzmanı).</div>""", unsafe_allow_html=True)
-    if P.is_demo():
-        st.error("Demo mode: synthetic data, not real listings.")
 
 
 def footer():

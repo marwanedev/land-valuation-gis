@@ -4,7 +4,6 @@
     python -m src.pipeline stack | dataset | autocorr | train | map
     python -m src.pipeline train --quick   # no tuning (first grid entry only)
 
-Set LVS_DATA_ROOT=demo_data to run on the synthetic demo data.
 """
 from __future__ import annotations
 
@@ -31,7 +30,7 @@ def main(argv=None):
     ap.add_argument("--quick", action="store_true", help="skip hyper-parameter tuning")
     a = ap.parse_args(argv)
     P = Paths().ensure()
-    print(f"Data root: {P.root}" + ("  [DEMO DATA]" if P.is_demo() else ""))
+    print(f"Data root: {P.root}")
     steps = ["stack", "dataset", "autocorr", "train", "map"] if a.step == "all" else [a.step]
     for s in steps:
         print(f"\n=== {s} ===")

@@ -28,7 +28,7 @@ collection:                       # state the real dates you collected the listi
   source: "sahibinden.com (manual, publicly visible listings)"
 
 paths:
-  data_root: "data"               # override with env var LVS_DATA_ROOT (e.g. demo_data)
+  data_root: "data"               # can be overridden with the env var LVS_DATA_ROOT
 
 features:
   grid_res_m: 30                  # feature-stack and prediction grid resolution

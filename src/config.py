@@ -70,9 +70,6 @@ class Paths:
     def upload_layer(self, name: str) -> Path:
         return self.upload_layers / f"{name}.gpkg"
 
-    def is_demo(self) -> bool:
-        return (self.root / "DEMO_DATA.txt").exists()
-
 
 def project_header_text() -> str:
     p = CFG["project"]
